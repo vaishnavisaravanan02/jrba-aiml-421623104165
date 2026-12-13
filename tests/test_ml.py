@@ -54,3 +54,9 @@ def test_split_and_scale_fits_only_on_train():
     assert sum(y_test) == 3
     assert abs(X_train_s[:, 0].mean()) < 1e-6
     assert abs(X_train_s[:, 1].mean()) < 1e-6
+
+
+def test_confusion_counts_order_and_fp_fn():
+    y_true = [1, 0, 1, 1, 0, 0, 1, 0]
+    y_pred = [1, 0, 0, 1, 1, 0, 0, 0]
+    assert ml_utils.confusion_counts(y_true, y_pred) == (3, 1, 2, 2)
