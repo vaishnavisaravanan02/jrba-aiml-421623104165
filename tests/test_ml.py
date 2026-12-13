@@ -37,3 +37,9 @@ def test_baseline_model(customers):
 def test_apply_threshold_custom_boundary():
     assert ml_utils.apply_threshold([0.2, 0.5, 0.71]) == [0, 1, 1]
     assert ml_utils.apply_threshold([0.3, 0.29], threshold=0.3) == [1, 0]
+
+
+def test_encode_labels_case_spaces_and_invalid():
+    assert ml_utils.encode_labels(["Yes", " no ", "YES", "No"]) == [1, 0, 1, 0]
+    with pytest.raises(KeyError):
+        ml_utils.encode_labels(["maybe"])
