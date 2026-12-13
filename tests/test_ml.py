@@ -43,3 +43,14 @@ def test_encode_labels_case_spaces_and_invalid():
     assert ml_utils.encode_labels(["Yes", " no ", "YES", "No"]) == [1, 0, 1, 0]
     with pytest.raises(KeyError):
         ml_utils.encode_labels(["maybe"])
+
+
+def test_split_and_scale_fits_only_on_train():
+    X = [[float(i), float(i * i)] for i in range(40)]
+    y = [0] * 28 + [1] * 12
+    X_train_s, X_test_s, y_train, y_test, scaler = ml_utils.split_and_scale(X, y)
+    assert len(X_train_s) == 30
+    assert len(X_test_s) == 10
+    assert sum(y_test) == 3
+    assert abs(X_train_s[:, 0].mean()) < 1e-6
+    assert abs(X_train_s[:, 1].mean()) < 1e-6
